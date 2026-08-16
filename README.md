@@ -72,17 +72,24 @@ server.password=please_change_this_password
 
 ## 运行
 
+支持**不带参数启动**，程序会自动搜索同目录下的 `config.properties` 文件：
+
+```bash
+# 服务端（推荐）
+java -jar target/nat-tunnel.jar
+
+# 客户端（推荐）
+java -jar target/nat-tunnel.jar
 ```
-# 服务端
-java -jar target/nat-tunnel.jar /path/to/config.properties
 
-# 客户端
+如果想指定配置文件，可以带参数：
+```bash
 java -jar target/nat-tunnel.jar /path/to/config.properties
 ```
 
-如果不传参数，默认读取当前目录下的 `config.properties`。
+> **启动推荐**：直接 `java -jar target/nat-tunnel.jar` 即可，无需指定配置文件路径。
 
-启动日志会显示监听端口；浏览器访问 `http://<server>:8080` 即可登录管理页面。
+启动日志会显示监听端口；浏览器访问 `http://<服务器公网IP>:8080` 即可登录管理页面。
 
 ## Web 管理
 
