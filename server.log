@@ -1,0 +1,27 @@
+2026-08-16 16:29:56.624 [INFO] Loading config: D:\ideaproject\ÄÚÍø´©Í¸2026\config.server.properties
+2026-08-16 16:29:56.630 [INFO] Tunnel config file not found, starting empty: D:\ideaproject\ÄÚÍø´©Í¸2026\tunnels.properties
+2026-08-16 16:29:56.640 [INFO] Server listening for client connections on :17000
+2026-08-16 16:29:56.674 [INFO] Client 'test-client' online from /127.0.0.1:11155
+2026-08-16 16:29:56.752 [INFO] Web admin listening on http://0.0.0.0:18080
+2026-08-16 16:29:56.754 [INFO] Login: admin / admin
+2026-08-16 16:30:06.686 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:30:16.689 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:30:26.679 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:30:36.683 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:30:46.676 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:30:56.686 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:31:06.687 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:31:16.689 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:31:26.675 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:31:36.682 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:31:46.675 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:31:56.678 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:32:06.688 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:32:16.684 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:32:26.675 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:32:36.677 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:32:46.678 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:32:56.678 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:33:06.689 [WARN] [/127.0.0.1:11155] unhandled message type: ping
+2026-08-16 16:33:09.882 [WARN] [/127.0.0.1:11155] disconnected: Connection reset
+2026-08-16 16:33:09.882 [INFO] Client 'test-client' offline.

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAT Tunnel - 控制台</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">NAT Tunnel</div>
+        <nav>
+            <span id="user"></span>
+            <button id="logout" class="ghost">退出</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="cards">
+            <div class="card">
+                <div class="card-title">在线客户端</div>
+                <div class="card-value" id="stat-clients">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">已配置隧道</div>
+                <div class="card-value" id="stat-tunnels">-</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>已连接客户端</h2>
+                <button class="ghost" id="refresh-clients">刷新</button>
+            </div>
+            <table id="clients-table">
+                <thead><tr><th>名称</th><th>地址</th><th>操作</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>隧道映射</h2>
+                <button id="add-tunnel">新建隧道</button>
+            </div>
+            <table id="tunnels-table">
+                <thead>
+                    <tr>
+                        <th>名称</th>
+                        <th>客户端</th>
+                        <th>协议</th>
+                        <th>本地端口</th>
+                        <th>对外端口</th>
+                        <th>说明</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- 模态框 -->
+    <div class="modal-mask" id="modal-mask" hidden>
+        <div class="modal">
+            <h3 id="modal-title">新建隧道</h3>
+            <form id="tunnel-form">
+                <input type="hidden" name="id">
+                <label>名称 <input type="text" name="name" required></label>
+                <label>目标客户端
+                    <select name="client" required></select>
+                </label>
+                <label>协议
+                    <select name="protocol" required>
+                        <option value="tcp">TCP</option>
+                        <option value="udp">UDP</option>
+                    </select>
+                </label>
+                <label>本地端口 <input type="number" name="localPort" min="1" max="65535" required></label>
+                <label>对外端口 <input type="number" name="remotePort" min="1" max="65535" required></label>
+                <label>说明 <input type="text" name="description"></label>
+                <p class="error" id="modal-error"></p>
+                <div class="modal-actions">
+                    <button type="button" class="ghost" id="modal-cancel">取消</button>
+                    <button type="submit">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

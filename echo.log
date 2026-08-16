@@ -1,0 +1,6 @@
+[echo] listening on 127.0.0.1:19999
+[echo ('127.0.0.1', 10743)] recv 1670 bytes, echo back
+[echo ('127.0.0.1', 10744)] recv 1696 bytes, echo back
+[echo ('127.0.0.1', 10748)] recv 1696 bytes, echo back
+[echo ('127.0.0.1', 10749)] recv 1696 bytes, echo back
+[echo ('127.0.0.1', 11040)] recv 1696 bytes, echo back
