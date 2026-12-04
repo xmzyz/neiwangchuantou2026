@@ -139,19 +139,21 @@ public final class NatClient {
         Number lp = (Number) msg.fields.get("lp");
         if (id == null || protocol == null || lp == null) return;
         int localPort = lp.intValue();
+        String localHost = strField(msg, "lh");
+        if (localHost == null || localHost.isEmpty()) localHost = "127.0.0.1";
         try {
             ProxyHandler h;
             if ("tcp".equalsIgnoreCase(protocol)) {
-                h = new TcpProxyHandler(id, localPort, this);
+                h = new TcpProxyHandler(id, localHost, localPort, this);
             } else if ("udp".equalsIgnoreCase(protocol)) {
-                h = new UdpProxyHandler(id, localPort, this);
+                h = new UdpProxyHandler(id, localHost, localPort, this);
             } else {
                 Logger.warn("Unknown protocol: " + protocol);
                 return;
             }
             proxies.put(id, h);
             h.start();
-            Logger.info("[open " + id + "] " + protocol + " -> 127.0.0.1:" + localPort);
+            Logger.info("[open " + id + "] " + protocol + " -> " + localHost + ":" + localPort);
         } catch (Exception e) {
             Logger.error("Failed to open " + protocol + " proxy: " + e.getMessage());
             sendClose(id);

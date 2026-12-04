@@ -33,7 +33,7 @@ final class TcpProxySession implements ProxySession, Runnable {
 
     void start() {
         client.registerProxy(tunnelId, this);
-        client.requestOpen(tunnelId, "tcp", tunnel.localPort);
+        client.requestOpen(tunnelId, "tcp", tunnel.localHost, tunnel.localPort);
         Thread t = new Thread(this, "tcp-proxy-" + tunnelId);
         t.setDaemon(true);
         t.start();

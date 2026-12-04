@@ -277,6 +277,7 @@ public final class WebAdmin {
         m.put("name", t.name);
         m.put("client", t.client);
         m.put("protocol", t.protocol);
+        m.put("localHost", t.localHost == null || t.localHost.isEmpty() ? "127.0.0.1" : t.localHost);
         m.put("localPort", t.localPort);
         m.put("remotePort", t.remotePort);
         m.put("description", t.description == null ? "" : t.description);
@@ -289,6 +290,8 @@ public final class WebAdmin {
         t.name = str(obj, "name");
         t.client = str(obj, "client");
         t.protocol = str(obj, "protocol");
+        String host = str(obj, "localHost");
+        t.localHost = host == null || host.trim().isEmpty() ? "127.0.0.1" : host.trim();
         t.localPort = ((Number) obj.getOrDefault("localPort", 0)).intValue();
         t.remotePort = ((Number) obj.getOrDefault("remotePort", 0)).intValue();
         t.description = str(obj, "description");
@@ -302,6 +305,9 @@ public final class WebAdmin {
             throw new IllegalArgumentException("protocol 必须为 tcp 或 udp");
         if (t.localPort <= 0 || t.localPort > 65535)
             throw new IllegalArgumentException("localPort 必须在 1-65535");
+        if (t.localHost == null || t.localHost.isEmpty()
+                || !t.localHost.matches("[A-Za-z0-9.\\-_:]+"))
+            throw new IllegalArgumentException("目标地址 格式无效（示例：127.0.0.1 或 192.168.1.20）");
         if (t.remotePort <= 0 || t.remotePort > 65535)
             throw new IllegalArgumentException("remotePort 必须在 1-65535");
     }

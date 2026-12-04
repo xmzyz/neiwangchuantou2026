@@ -13,12 +13,13 @@ import java.util.concurrent.ConcurrentMap;
 
 /**
  * UDP 代理处理器：一个隧道一个本地 UDP socket。
- * 服务端 -> 客户端：服务端发送 data(sa=srcAddr)；客户端把数据转发到 localPort。
+ * 服务端 -> 客户端：服务端发送 data(sa=srcAddr)；客户端把数据转发到 localHost:localPort。
  * 本地服务响应 -> 客户端 -> 服务端：取最近一次收到的 sa 作为响应回填（UDP 无连接，做尽力映射）。
  */
 final class UdpProxyHandler implements ProxyHandler, Runnable {
 
     private final String tunnelId;
+    private final String localHost;
     private final int localPort;
     private final NatClient client;
     private DatagramSocket socket;
@@ -28,8 +29,9 @@ final class UdpProxyHandler implements ProxyHandler, Runnable {
     /** 外部 src -> 最近一次出现时间。 */
     private final ConcurrentMap<String, Long> srcLastSeen = new ConcurrentHashMap<>();
 
-    UdpProxyHandler(String tunnelId, int localPort, NatClient client) {
+    UdpProxyHandler(String tunnelId, String localHost, int localPort, NatClient client) {
         this.tunnelId = tunnelId;
+        this.localHost = localHost;
         this.localPort = localPort;
         this.client = client;
     }
@@ -70,7 +72,7 @@ final class UdpProxyHandler implements ProxyHandler, Runnable {
             if (srcAddr != null) srcLastSeen.put(srcAddr, System.currentTimeMillis());
             byte[] data = Bytes.decodeBase64(base64);
             DatagramPacket pkt = new DatagramPacket(data, data.length,
-                    InetAddress.getByName("127.0.0.1"), localPort);
+                    InetAddress.getByName(localHost), localPort);
             socket.send(pkt);
         } catch (IOException e) {
             if (!closed) Logger.warn("[udp " + tunnelId + "] local send error: " + e.getMessage());

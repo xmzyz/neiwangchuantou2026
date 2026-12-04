@@ -44,7 +44,7 @@ final class UdpTunnelListener implements Runnable {
         thread.setDaemon(true);
         thread.start();
         Logger.info("UDP tunnel '" + tunnel.name + "' listening on :" + tunnel.remotePort
-                + " -> " + tunnel.client + ":udp:" + tunnel.localPort);
+                + " -> " + tunnel.client + ":udp:" + tunnel.localHost + ":" + tunnel.localPort);
     }
 
     void stop() {
@@ -78,6 +78,11 @@ final class UdpTunnelListener implements Runnable {
         SocketAddress addr = pkt.getSocketAddress();
         lastSeen.put(addr, now);
 
+        ClientSession client = server.clients().get(tunnel.client);
+        if (client == null) {
+            return;
+        }
+
         String tunnelId = null;
         for (Map.Entry<String, SocketAddress> e : sessions.entrySet()) {
             if (e.getValue().equals(addr)) { tunnelId = e.getKey(); break; }
@@ -87,11 +92,8 @@ final class UdpTunnelListener implements Runnable {
             sessions.put(tunnelId, addr);
             idToAddr.put(tunnelId, addr);
             manager.registerUdpSession(tunnelId, this);
-        }
-
-        ClientSession client = server.clients().get(tunnel.client);
-        if (client == null) {
-            return;
+            // 每个外部地址一个会话，需要让客户端建立对应的本地 UDP 处理器
+            client.requestOpen(tunnelId, "udp", tunnel.localHost, tunnel.localPort);
         }
         byte[] payload = java.util.Arrays.copyOf(pkt.getData(), pkt.getLength());
         String src = String.valueOf(addr);

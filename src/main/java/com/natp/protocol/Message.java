@@ -38,12 +38,13 @@ public final class Message {
         return new Message(MessageType.AUTH_ERR, m);
     }
 
-    public static Message open(String id, String protocol, int localPort) {
+    public static Message open(String id, String protocol, String localHost, int localPort) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("t", MessageType.OPEN);
         m.put("id", id);
         m.put("p", protocol);
         m.put("lp", localPort);
+        if (localHost != null && !localHost.isEmpty()) m.put("lh", localHost);
         return new Message(MessageType.OPEN, m);
     }
 

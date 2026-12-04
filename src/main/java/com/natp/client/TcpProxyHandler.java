@@ -10,19 +10,21 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 
 /**
- * TCP 代理处理器：连接到本机 localPort，双向桥接数据。
+ * TCP 代理处理器：连接到目标 localHost:localPort，双向桥接数据。
  */
 final class TcpProxyHandler implements ProxyHandler, Runnable {
 
     private final String tunnelId;
+    private final String localHost;
     private final int localPort;
     private final NatClient client;
     private Socket local;
     private Thread thread;
     private volatile boolean closed;
 
-    TcpProxyHandler(String tunnelId, int localPort, NatClient client) {
+    TcpProxyHandler(String tunnelId, String localHost, int localPort, NatClient client) {
         this.tunnelId = tunnelId;
+        this.localHost = localHost;
         this.localPort = localPort;
         this.client = client;
     }
@@ -30,7 +32,7 @@ final class TcpProxyHandler implements ProxyHandler, Runnable {
     @Override
     public void start() throws IOException {
         local = new Socket();
-        local.connect(new InetSocketAddress("127.0.0.1", localPort), 5000);
+        local.connect(new InetSocketAddress(localHost, localPort), 5000);
         local.setTcpNoDelay(true);
         thread = new Thread(this, "tcp-local-" + tunnelId);
         thread.setDaemon(true);

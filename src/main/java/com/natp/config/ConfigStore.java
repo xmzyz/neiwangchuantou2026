@@ -22,7 +22,7 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 /**
  * 隧道配置的持久化。文本格式：
  *   # 注释
- *   id|name|client|protocol|localPort|remotePort|description
+ *   id|name|client|protocol|localPort|remotePort|description|localHost
  * 用读锁支持并发读，写锁保证一致性，修改后立刻原子写回文件。
  */
 public final class ConfigStore {
@@ -79,6 +79,8 @@ public final class ConfigStore {
                                 Integer.parseInt(parts[4]),
                                 Integer.parseInt(parts[5]),
                                 parts[6]);
+                        // 兼容旧文件：没有第 8 列时默认本机
+                        if (parts.length > 7 && !parts[7].trim().isEmpty()) t.localHost = parts[7].trim();
                         tunnels.put(t.id, t);
                         n++;
                     } catch (NumberFormatException e) {
@@ -162,7 +164,7 @@ public final class ConfigStore {
         File tmp = new File(file.getAbsolutePath() + ".tmp");
         try (BufferedWriter w = new BufferedWriter(new OutputStreamWriter(
                 new FileOutputStream(tmp), StandardCharsets.UTF_8))) {
-            w.write("# id|name|client|protocol|localPort|remotePort|description");
+            w.write("# id|name|client|protocol|localPort|remotePort|description|localHost");
             w.newLine();
             for (TunnelConfig t : tunnels.values()) {
                 w.write(escape(t.id)); w.write('|');
@@ -171,7 +173,8 @@ public final class ConfigStore {
                 w.write(escape(t.protocol)); w.write('|');
                 w.write(String.valueOf(t.localPort)); w.write('|');
                 w.write(String.valueOf(t.remotePort)); w.write('|');
-                w.write(escape(t.description));
+                w.write(escape(t.description)); w.write('|');
+                w.write(escape(t.localHost));
                 w.newLine();
             }
         } catch (IOException e) {

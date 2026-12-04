@@ -66,7 +66,7 @@
                 el('td', {text: t.name}),
                 el('td', {text: t.client}),
                 el('td', {}, [el('span', {class: 'badge' + (t.protocol === 'udp' ? ' udp' : ''), text: t.protocol.toUpperCase()})]),
-                el('td', {text: String(t.localPort)}),
+                el('td', {text: (t.localHost || '127.0.0.1') + ':' + t.localPort}),
                 el('td', {text: String(t.remotePort)}),
                 el('td', {text: t.description || ''}),
                 actions
@@ -119,6 +119,7 @@
                 form.elements['name'].value = existing.name;
                 if (known.has(existing.client)) form.elements['client'].value = existing.client;
                 form.elements['protocol'].value = existing.protocol;
+                form.elements['localHost'].value = existing.localHost || '127.0.0.1';
                 form.elements['localPort'].value = existing.localPort;
                 form.elements['remotePort'].value = existing.remotePort;
                 form.elements['description'].value = existing.description || '';
@@ -145,6 +146,7 @@
             name: fd.get('name'),
             client: fd.get('client'),
             protocol: fd.get('protocol'),
+            localHost: fd.get('localHost'),
             localPort: parseInt(fd.get('localPort'), 10),
             remotePort: parseInt(fd.get('remotePort'), 10),
             description: fd.get('description') || ''

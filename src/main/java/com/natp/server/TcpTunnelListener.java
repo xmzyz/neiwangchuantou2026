@@ -30,7 +30,7 @@ final class TcpTunnelListener implements Runnable {
         thread.setDaemon(true);
         thread.start();
         Logger.info("TCP tunnel '" + tunnel.name + "' listening on :" + tunnel.remotePort
-                + " -> " + tunnel.client + ":tcp:" + tunnel.localPort);
+                + " -> " + tunnel.client + ":tcp:" + tunnel.localHost + ":" + tunnel.localPort);
     }
 
     void stop() {

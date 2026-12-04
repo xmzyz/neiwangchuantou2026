@@ -137,8 +137,8 @@ public final class ClientSession implements Runnable, LineFraming.Handler {
         if (p != null) p.onCloseFromClient();
     }
 
-    public void requestOpen(String tunnelId, String protocol, int localPort) {
-        send(Message.open(tunnelId, protocol, localPort));
+    public void requestOpen(String tunnelId, String protocol, String localHost, int localPort) {
+        send(Message.open(tunnelId, protocol, localHost, localPort));
     }
 
     public void sendData(String tunnelId, byte[] payload) {
